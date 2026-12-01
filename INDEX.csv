@@ -49,3 +49,6 @@ geant4_runs,blind_esgyp_20261008,
 geant4_runs,prospective_kedge_20261011,
 geant4_runs,followup_20261013,
 geant4_runs,bearden_check_20261013,
+validation,revision_NET_20261201,"Calculations for the reviewers (December 2026): density rules, G-P-sized shield response and sphere radius in mfp, PenRed comparison of pairs P4, P2 and C2, mu_en mixture estimate (release v8)"
+penred_runs,kedge_pair_20261011,"PenRed 1.15.2 run of pair P4 at 0.1 MeV, 16 batches of 1e6 histories per material (release v8)"
+penred_runs,kedge_pairs_NET_20261201,"PenRed 1.15.2 runs of pairs P2 and C2 at 0.1 MeV, 16 batches of 1e6 histories per material, with the pre-run expectation in README.md (release v8)"

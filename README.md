@@ -3,26 +3,35 @@
 Archive for the article "Fluorescence-Informed Surrogate Prediction of Gamma-Ray Buildup in Rare-Earth Hafnates", M. Al-Zaatreh and H. Alsenawi, submitted to Nuclear Engineering and Technology.
 Contact: mohammad.alzaatreh@gmail.com. The manuscript is not part of this repository.
 
-## Files (release v7; the archives are the same as in v6)
+## Files (release v8)
+
+Release v8 adds the calculations made for the reviewers of the revised manuscript (December 2026). The three v6 tarballs are unchanged and keep their checksums, and all four tarballs are attached to release v8; the new work is in the fourth tarball.
 
 | File | Contents |
 |---|---|
 | `hafnate_surrogate_code_v6.tar.gz` | `AI_Haphinate/`: analysis, surrogate, fluorescence-reference and figure scripts, material manifest |
 | `hafnate_surrogate_validation_v6.tar.gz` | `AI_Haphinate/validation/`: protocols, registrations and amendments, evaluation outputs, labels, frozen models, predictions |
 | `hafnate_surrogate_geant4_runs_v6.tar.gz` | `BF/runs/`: Geant4 run records with seed-level results, configurations, response tables and logs |
+| `hafnate_surrogate_revision_v8.tar.gz` | Revision calculations: `AI_Haphinate/scripts/revision_NET_20261201_*.py` and their outputs in `AI_Haphinate/validation/revision_NET_20261201/` (density-rule sensitivity, response behind G-P-sized shields and the mean-free-path check of the sphere radius, PenRed comparison of pairs P4, P2 and C2, estimate of the mu_en mixture approximation), and the PenRed run folders `penred_runs/kedge_pair_20261011/` and `penred_runs/kedge_pairs_NET_20261201/` with inputs, logs and batch results. It contains its own per-file manifest, `MANIFEST_revision_v8.sha256` |
 | `INDEX.csv` | Every analysis and run directory in the archives, with a short description |
-| `SHA256SUMS` | Checksums of the three tarballs; each tarball also contains a per-file SHA-256 manifest |
+| `SHA256SUMS` | Checksums of the four tarballs; each tarball also contains a per-file SHA-256 manifest |
 
-The tarballs extract into one tree, `AI_Haphinate/` and `BF/runs/`:
+The tarballs extract into one tree, `AI_Haphinate/`, `BF/runs/` and `penred_runs/`:
 
 ```
 tar xzf hafnate_surrogate_code_v6.tar.gz
 tar xzf hafnate_surrogate_validation_v6.tar.gz
 tar xzf hafnate_surrogate_geant4_runs_v6.tar.gz
+tar xzf hafnate_surrogate_revision_v8.tar.gz
 sha256sum -c SHA256SUMS
+sha256sum -c MANIFEST_revision_v8.sha256
 ```
 
-Source revisions: AI_Haphinate d9fbacc18dc523a90c79cc9b5af442541f00642c; BF Geant4 application 617d960b43a77595479bd2bd9d73e13060b47229, not archived.
+The revision scripts need the code and validation tarballs. Run them from `AI_Haphinate/`, for example
+`PENRED_RUNS=../penred_runs python scripts/revision_NET_20261201_penred.py`; each rewrites its folder under
+`validation/revision_NET_20261201/`, and with the archived inputs the outputs are identical to the archived ones.
+
+Source revisions: AI_Haphinate d9fbacc18dc523a90c79cc9b5af442541f00642c for the v6 tarballs (the revision scripts of v8 are later and listed with their checksums in `MANIFEST_revision_v8.sha256`); BF Geant4 application 617d960b43a77595479bd2bd9d73e13060b47229, not archived. The PenRed runs used PenRed 1.15.2 with coherent scattering switched off; the PenRed build is not archived.
 
 ## Browsable files in this repository
 
